@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Raj | Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #f5f0d8;
+  color: #1a1a1a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: center;
+  padding: 18px 0;
+  background: #f5f0d8;
+  border-bottom: 1px solid #1a1a1a;
+}
+.nav-inner {
+  border: 1px solid #1a1a1a;
+  display: flex; gap: 0;
+  background: #f5f0d8;
+}
+.nav-inner a {
+  display: block; padding: 11px 28px;
+  font-family: Georgia, serif; font-size: 15px; font-weight: 700;
+  color: #1a1a1a; text-decoration: none; letter-spacing: 0.04em;
+  border-right: 1px solid #1a1a1a; transition: background 0.15s;
+}
+.nav-inner a:last-child { border-right: none; }
+.nav-inner a:hover { background: #e8e0c0; }
+.admin-float {
+  position: fixed; top: 16px; right: 20px; z-index: 100;
+  background: #1a1a1a; color: #f5f0d8; border: none;
+  padding: 8px 16px; font-family: Georgia, serif; font-size: 13px;
+  cursor: pointer; letter-spacing: 0.05em;
+}
+.admin-float:hover { background: #333; }
+
+/* COMMON */
+section { padding: 80px 56px; }
+.section-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(44px, 6vw, 72px); font-weight: 900;
+  text-decoration: underline; text-underline-offset: 7px;
+  margin-bottom: 36px; letter-spacing: -1px; line-height: 1.1;
+  color: #1a1a1a;
+}
+.section-heading .drop { font-size: 1.22em; font-style: italic; font-weight: 400; }
+
+/* HOME */
+#home {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding-top: 40px;
+}
+.home-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(58px, 9vw, 100px); font-weight: 900;
+  line-height: 1.05; letter-spacing: -1px;
+  text-decoration: underline; text-underline-offset: 7px;
+  margin-bottom: 22px;
+}
+.home-name .drop { font-size: 1.25em; font-style: italic; font-weight: 400; }
+.home-tagline-quotes {
+  font-size: 16px; color: #1a1a1a; max-width: 700px;
+  margin: 0 auto 16px; line-height: 1.8; font-style: italic;
+}
+.home-divider {
+  width: 100%; max-width: 920px; border: none;
+  border-top: 1px solid #1a1a1a; margin: 22px auto;
+}
+.home-bio {
+  font-size: 16px; max-width: 780px; margin: 0 auto 22px;
+  text-align: center; color: #2a2a2a; line-height: 1.9;
+}
+.home-cv-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px; font-weight: 700; margin-bottom: 22px;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.home-cv-text .drop { font-size: 1.28em; font-style: italic; font-weight: 400; }
+.home-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn-black {
+  background: #1a1a1a; color: #f5f0d8;
+  border: 2px solid #1a1a1a; padding: 11px 30px;
+  font-family: Georgia, serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background 0.15s;
+}
+.btn-black:hover { background: #333; }
+.btn-outline-black {
+  background: transparent; color: #1a1a1a;
+  border: 2px solid #1a1a1a; padding: 11px 30px;
+  font-family: Georgia, serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background 0.15s;
+}
+.btn-outline-black:hover { background: #e8e0c0; }
+
+/* ABOUT */
+#about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  padding: 0;
+}
+.about-left { padding: 80px 56px; }
+
+/* Right panel — image area */
+.about-right {
+  background: #1a1a1a;
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: stretch;
+}
+.about-right img.about-profile-img {
+  width: 100%; height: 100%; object-fit: cover; min-height: 420px; display: block;
+}
+.about-img-upload-hint {
+  width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px; padding: 40px 32px; text-align: center;
+}
+.about-img-upload-hint .hint-icon { font-size: 52px; line-height: 1; }
+.about-img-upload-hint p {
+  color: #888; font-size: 14px; font-family: Georgia, serif;
+  line-height: 1.7; max-width: 200px;
+}
+.about-img-upload-hint .hint-arrow {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #666; font-family: Georgia, serif; border: 1px solid #555;
+  padding: 6px 14px;
+}
+
+.sub-heading {
+  font-family: Georgia, serif; font-size: 22px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 4px;
+  margin-bottom: 20px;
+}
+.about-bio-text {
+  font-size: 16px; line-height: 1.9; color: #2a2a2a;
+  max-width: 680px; margin: 0 auto; text-align: center;
+}
+.skills-cols {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+  border-top: 1px solid #1a1a1a; margin-top: 48px;
+}
+.skill-col {
+  padding: 28px 22px; border-right: 1px solid #1a1a1a; text-align: center;
+}
+.skill-col:last-child { border-right: none; }
+.skill-col h4 {
+  font-family: Georgia, serif; font-size: 19px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; margin-bottom: 12px;
+}
+.skill-col p { font-size: 15px; line-height: 1.75; color: #2a2a2a; }
+
+/* ACHIEVEMENTS — cream theme matching rest of site */
+#achievements {
+  background: #f5f0d8;
+  color: #1a1a1a;
+  padding: 80px 56px;
+}
+
+.ach-stats {
+  display: flex; border-top: 1px solid #1a1a1a;
+  margin-bottom: 0;
+}
+.ach-stat-box {
+  flex: 1; padding: 32px 24px; border-right: 1px solid #1a1a1a;
+  text-align: center;
+}
+.ach-stat-box:last-child { border-right: none; }
+.ach-stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  line-height: 1; display: block; color: #1a1a1a;
+}
+.ach-stat-num span.drop { font-size: 1.25em; font-style: italic; font-weight: 400; }
+.ach-stat-label {
+  display: block; font-size: 13px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #666; margin-top: 6px;
+  font-family: Georgia, serif;
+}
+
+.ach-cards-wrap {
+  border-top: 1px solid #1a1a1a;
+  display: flex; flex-direction: column; gap: 0;
+}
+.ach-card {
+  border-bottom: 1px solid #1a1a1a; padding: 28px 32px;
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: background 0.15s;
+}
+.ach-card:last-child { border-bottom: none; }
+.ach-card:hover { background: #ede8d0; }
+.ach-card-icon {
+  font-size: 32px; flex-shrink: 0; line-height: 1; margin-top: 2px;
+}
+.ach-card-type {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #777; font-family: Georgia, serif; margin-bottom: 4px;
+}
+.ach-card-title {
+  font-family: Georgia, serif; font-size: 18px; font-weight: 700;
+  color: #1a1a1a; margin-bottom: 4px; line-height: 1.35;
+}
+.ach-card-detail {
+  font-size: 14px; color: #444; line-height: 1.6; font-family: Georgia, serif;
+}
+.ach-card-year {
+  font-size: 12px; color: #888; font-style: italic;
+  margin-top: 6px; font-family: Georgia, serif;
+}
+
+/* CERTIFICATES */
+#certificates { background: #f5f0d8; text-align: center; }
+.certs-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px;
+  margin-top: 48px;
+}
+.cert-card {
+  border: 1px solid #1a1a1a; padding: 28px 24px;
+  background: #faf5e4; text-align: left;
+  cursor: pointer; transition: box-shadow 0.2s, transform 0.15s;
+  position: relative;
+}
+.cert-card:hover { box-shadow: 4px 4px 0 #1a1a1a; transform: translate(-2px,-2px); }
+.cert-card .cert-icon { font-size: 30px; margin-bottom: 14px; }
+.cert-card h4 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; margin-bottom: 7px; }
+.cert-card .cert-issuer { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.cert-card .cert-year { font-size: 14px; color: #555; font-style: italic; }
+.cert-card img.cert-thumb { width:100%; height:120px; object-fit:cover; margin-bottom:14px; border:1px solid #ccc; }
+.cert-view-badge {
+  display: inline-block; margin-top: 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  color: #f5f0d8; background: #1a1a1a; padding: 4px 10px; font-family: Georgia, serif;
+}
+.cert-no-img-hint {
+  display: inline-block; margin-top: 10px;
+  font-size: 12px; color: #888; font-style: italic; font-family: Georgia, serif;
+}
+
+/* CERT LIGHTBOX */
+#cert-lightbox { display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.82); align-items:center; justify-content:center; padding:20px; }
+#cert-lightbox.open { display:flex; }
+.cert-lb-inner { background:#faf5e4; border:2px solid #1a1a1a; max-width:860px; width:100%; max-height:90vh; overflow-y:auto; }
+.cert-lb-header { background:#1a1a1a; color:#f5f0d8; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+.cert-lb-header h3 { font-family:'Playfair Display',Georgia,serif; font-size:22px; font-weight:900; }
+.cert-lb-close { background:none; border:none; color:#f5f0d8; font-size:30px; cursor:pointer; line-height:1; padding:0 4px; }
+.cert-lb-body { padding:28px 32px; }
+.cert-lb-img { width:100%; border:1px solid #ccc; display:block; margin-bottom:20px; }
+.cert-lb-meta { display:flex; flex-direction:column; gap:6px; }
+.cert-lb-meta span { font-size:15px; font-family:Georgia,serif; }
+.cert-lb-meta strong { font-weight:700; }
+.cert-lb-no-img { text-align:center; padding:48px 24px; font-size:64px; line-height:1; }
+.cert-lb-no-img p { margin-top:16px; font-size:15px; color:#666; font-style:italic; font-family:Georgia,serif; }
+.cert-lb-download { display:inline-block; margin-top:20px; background:#1a1a1a; color:#f5f0d8; padding:10px 24px; font-family:Georgia,serif; font-size:15px; font-weight:700; text-decoration:none; border:none; cursor:pointer; transition:background 0.15s; }
+.cert-lb-download:hover { background:#333; }
+
+/* PROJECTS */
+#projects { background: #f5f0d8; }
+#projects .section-heading-wrap { text-align: center; margin-bottom: 64px; }
+.project-block {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border-top: 1px solid #1a1a1a; padding: 64px 0; align-items: center;
+}
+.project-block:last-child { border-bottom: 1px solid #1a1a1a; }
+.project-block.right-img .proj-text { padding-right: 52px; }
+.project-block.left-img { direction: rtl; }
+.project-block.left-img > * { direction: ltr; }
+.project-block.left-img .proj-text { padding-left: 52px; }
+.proj-img-box { aspect-ratio:16/10; background:#ddd; border:1px solid #bbb; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.proj-img-box img { width:100%; height:100%; object-fit:cover; }
+.proj-img-box span { font-size:13px; color:#999; font-family:Georgia,serif; letter-spacing:1px; }
+.proj-title { font-family:'Playfair Display',Georgia,serif; font-size:clamp(28px,4vw,50px); font-weight:900; margin-bottom:16px; letter-spacing:-0.5px; }
+.proj-title .drop { font-size:1.25em; font-style:italic; font-weight:400; }
+.proj-desc { font-size:15px; line-height:1.9; color:#2a2a2a; margin-bottom:24px; }
+.proj-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.proj-btns a { display:inline-block; padding:10px 24px; border:1.5px solid #1a1a1a; font-family:Georgia,serif; font-size:14px; font-weight:700; text-decoration:none; color:#1a1a1a; transition:background 0.15s; }
+.proj-btns a.filled { background:#1a1a1a; color:#f5f0d8; }
+.proj-btns a:hover { background:#1a1a1a; color:#f5f0d8; }
+
+/* CONTACT */
+#contact { background: #f5f0d8; }
+#contact .section-heading { text-align: center; font-size: clamp(56px, 10vw, 120px); }
+.contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:40px; align-items:start; }
+.contact-left-text { font-family:'Playfair Display',Georgia,serif; font-size:28px; font-weight:700; text-decoration:underline; text-underline-offset:4px; margin-bottom:20px; }
+.contact-left-text .drop { font-size:1.25em; font-style:italic; font-weight:400; }
+.contact-body { font-size:16px; line-height:1.9; text-decoration:underline; text-underline-offset:3px; color:#1a1a1a; }
+.contact-right h3 { font-family:'Playfair Display',Georgia,serif; font-size:32px; font-weight:700; margin-bottom:24px; text-decoration:underline; text-underline-offset:4px; }
+.contact-right h3 .drop { font-size:1.2em; font-style:italic; font-weight:400; }
+.form-row { margin-bottom:16px; }
+.form-row label { display:block; font-size:15px; font-weight:700; font-family:Georgia,serif; margin-bottom:5px; }
+.form-row input, .form-row textarea { width:100%; border:1.5px solid #1a1a1a; background:#faf5e4; padding:11px 14px; font-family:Georgia,serif; font-size:15px; color:#1a1a1a; outline:none; }
+.form-row input::placeholder, .form-row textarea::placeholder { color:#888; }
+.form-row textarea { resize:vertical; min-height:100px; }
+.form-submit { width:100%; background:#1a1a1a; color:#f5f0d8; border:none; padding:14px; font-family:Georgia,serif; font-size:16px; font-weight:700; cursor:pointer; transition:background 0.15s; margin-top:8px; }
+.form-submit:hover { background:#333; }
+.form-msg { margin-top:10px; font-size:14px; display:none; padding:8px 12px; }
+.form-msg.success { background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+.form-msg.error { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+
+/* FOOTER */
+footer { background:#f5f0d8; border-top:1px solid #1a1a1a; text-align:center; padding:24px 48px; font-size:14px; font-family:Georgia,serif; color:#555; }
+
+/* ADMIN */
+#admin-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:998; overflow-y:auto; }
+#admin-panel { background:#faf5e4; max-width:860px; margin:40px auto; border:2px solid #1a1a1a; }
+.admin-header { background:#1a1a1a; color:#f5f0d8; padding:24px 32px; display:flex; justify-content:space-between; align-items:center; }
+.admin-header h2 { font-family:'Playfair Display',Georgia,serif; font-size:28px; font-weight:900; }
+.admin-close { background:none; border:none; color:#f5f0d8; font-size:28px; cursor:pointer; line-height:1; }
+.admin-body { padding:32px; }
+.admin-sub { font-size:15px; color:#555; margin-bottom:28px; }
+.a-login-form { max-width:340px; }
+.admin-tabs { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid #1a1a1a; margin-bottom:28px; }
+.admin-tab { padding:10px 16px; font-family:Georgia,serif; font-size:14px; font-weight:700; border:none; background:none; cursor:pointer; color:#555; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.15s; }
+.admin-tab.active { color:#1a1a1a; border-bottom-color:#1a1a1a; }
+.admin-tab-content { display:none; }
+.admin-tab-content.active { display:block; }
+.fg { display:flex; flex-direction:column; gap:4px; margin-bottom:16px; }
+.fg label { font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; font-family:Georgia,serif; color:#555; }
+.fg input, .fg textarea, .fg select { border:1.5px solid #ccc; padding:9px 12px; font-family:Georgia,serif; font-size:15px; background:#fff; color:#1a1a1a; outline:none; transition:border 0.15s; }
+.fg input:focus, .fg textarea:focus { border-color:#1a1a1a; }
+.fg textarea { resize:vertical; min-height:80px; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.a-btn { background:#1a1a1a; color:#f5f0d8; border:none; padding:10px 24px; font-family:Georgia,serif; font-size:14px; font-weight:700; cursor:pointer; transition:background 0.15s; letter-spacing:0.03em; }
+.a-btn:hover { background:#333; }
+.a-msg { font-size:13px; padding:8px 12px; margin-top:10px; display:none; }
+.a-msg.success { background:#d4edda; color:#155724; }
+.a-msg.error { background:#f8d7da; color:#721c24; }
+.items-list { margin-top:20px; display:flex; flex-direction:column; gap:8px; }
+.item-row { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid #ccc; background:#fff; }
+.item-row strong { display:block; font-size:14px; font-weight:700; }
+.item-row span { font-size:13px; color:#555; }
+.row-del { font-size:12px; padding:5px 12px; border:1px solid #c0392b; color:#c0392b; background:none; cursor:pointer; font-family:Georgia,serif; }
+.row-del:hover { background:#fde; }
+.admin-section { display:none; }
+.admin-section.active { display:block; }
+.cert-img-preview { margin-top:8px; max-width:200px; max-height:100px; object-fit:contain; border:1px solid #ccc; display:none; }
+.about-img-preview-admin { margin-top:8px; max-width:220px; max-height:150px; object-fit:contain; border:1px solid #ccc; display:none; }
+
+/* TABLET */
+@media (max-width: 960px) {
+  section { padding: 64px 32px; }
+  .about-left { padding: 64px 32px; }
+  .ach-stats { flex-wrap: wrap; }
+  .ach-stat-box { min-width: 50%; }
+  .skills-cols { grid-template-columns: 1fr 1fr; }
+  .skill-col:nth-child(2) { border-right: none; }
+  .skill-col:nth-child(3) { border-right: none; border-top: 1px solid #1a1a1a; grid-column: 1/-1; }
+  .project-block { gap: 32px; padding: 44px 0; }
+  .project-block.right-img .proj-text { padding-right: 28px; }
+  .project-block.left-img .proj-text { padding-left: 28px; }
+  .contact-inner { gap: 48px; }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  nav { padding: 12px 8px; border-bottom: 1px solid #1a1a1a; }
+  .nav-inner { overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; max-width:calc(100vw - 80px); }
+  .nav-inner::-webkit-scrollbar { display:none; }
+  .nav-inner a { padding:10px 14px; font-size:13px; white-space:nowrap; }
+  .admin-float { top:10px; right:8px; padding:7px 11px; font-size:11px; }
+  section { padding: 52px 18px; }
+  #home { padding: 80px 18px 52px; min-height: auto; }
+  .home-name { font-size: clamp(40px, 11vw, 58px); letter-spacing: -0.5px; }
+  .home-tagline-quotes { font-size:15px; }
+  .home-bio { font-size:15px; }
+  .home-cv-text { font-size:18px; }
+  .btn-black, .btn-outline-black { width:100%; text-align:center; }
+  #about { grid-template-columns:1fr; padding:0; }
+  .about-left { padding:52px 18px; }
+  .about-right { display:none; }
+  .section-heading { font-size:clamp(36px,10vw,54px); margin-bottom:24px; }
+  .sub-heading { font-size:19px; }
+  .about-bio-text { font-size:15px; text-align:left; }
+  .skills-cols { grid-template-columns:1fr; margin-top:32px; }
+  .skill-col { border-right:none; border-bottom:1px solid #1a1a1a; padding:20px 16px; text-align:left; }
+  .skill-col:last-child { border-bottom:none; }
+  .skill-col:nth-child(3) { border-top:none; grid-column:auto; }
+  .skill-col h4 { font-size:17px; }
+  .skill-col p { font-size:14px; }
+  #achievements { padding:52px 18px; }
+  .ach-stats { flex-direction:column; }
+  .ach-stat-box { border-right:none; border-bottom:1px solid #1a1a1a; padding:24px 18px; }
+  .ach-stat-box:last-child { border-bottom:none; }
+  .ach-stat-num { font-size: clamp(36px,9vw,52px); }
+  .ach-card { padding:20px 16px; gap:14px; }
+  .ach-card-title { font-size:16px; }
+  .ach-card-detail { font-size:13px; }
+  #certificates { padding:52px 18px; }
+  .certs-grid { grid-template-columns:1fr; gap:16px; margin-top:28px; }
+  .cert-card { padding:20px 16px; }
+  .cert-card h4 { font-size:17px; }
+  #projects { padding:52px 18px; }
+  #projects .section-heading-wrap { margin-bottom:32px; }
+  .project-block { grid-template-columns:1fr; gap:20px; padding:32px 0; direction:ltr !important; }
+  .project-block.right-img .proj-text { padding-right:0; }
+  .project-block.left-img .proj-text { padding-left:0; }
+  .proj-title { font-size:clamp(26px,7vw,40px); }
+  .proj-desc { font-size:14px; }
+  #contact { padding:52px 18px; }
+  #contact .section-heading { font-size:clamp(44px,14vw,72px) !important; }
+  .contact-inner { grid-template-columns:1fr; gap:32px; margin-top:24px; }
+  .contact-left-text { font-size:22px; }
+  .contact-body { font-size:15px; }
+  .contact-right h3 { font-size:24px; margin-bottom:16px; }
+  .form-row input, .form-row textarea { font-size:16px; }
+  footer { padding:20px 16px; font-size:13px; }
+  #admin-overlay { padding:0; }
+  #admin-panel { margin:0; max-width:100%; min-height:100vh; border:none; }
+  .admin-header { padding:16px 20px; }
+  .admin-header h2 { font-size:20px; }
+  .admin-body { padding:20px 16px; }
+  .admin-tabs { overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap; padding-bottom:2px; }
+  .admin-tabs::-webkit-scrollbar { display:none; }
+  .admin-tab { padding:9px 11px; font-size:12px; white-space:nowrap; }
+  .two-col, .three-col { grid-template-columns:1fr; }
+  .fg input, .fg textarea { font-size:16px; }
+  .item-row { flex-direction:column; align-items:flex-start; gap:8px; }
+  .cert-lb-body { padding:20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<button class="admin-float" onclick="openAdmin()">&#9881; Admin</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1 class="home-name"><span class="drop">H</span>ey! I'm <span id="h-name">Harsh Raj</span></h1>
+  <div class="home-tagline-quotes" id="h-tagline-q">"B.Tech student at PW IOI Lucknow building a strong foundation in Computer Science and Web Development. Proficient in HTML, CSS, JavaScript, with hands-on experience in responsive design and initial deployment."</div>
+  <hr class="home-divider">
+  <p class="home-bio" id="h-bio">A driven Computer Science Engineering student who sees his B.Tech not just as a degree, but as a foundation for his true passion: web development. While mastering core algorithms and data structures, he spends his nights immersed in the MERN stack — MongoDB, Express.js, React, and Node.js. He's not content with theoretical knowledge; his GitHub is filled with live projects, from sleek portfolio sites to functional full-stack applications. Harsh is constantly chasing the latest frameworks, bridging the gap between academic rigor and the practical demands of building high-performance, user-centric digital experiences. He's essentially a coder with an architect's vision for the web.</p>
+  <hr class="home-divider">
+  <div class="home-cv-text"><span class="drop">G</span>et my CV and resume</div>
+  <div class="home-btns">
+    <a href="#contact" class="btn-black">Let's chat</a>
+    <a href="#" id="cv-link" class="btn-outline-black" onclick="downloadCV(event)">Get CV</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <h2 class="section-heading"><span class="drop">A</span>bout !</h2>
+    <div style="text-align:center; max-width:680px; margin:0 auto;">
+      <div class="sub-heading">Personal information</div>
+      <p class="about-bio-text" id="about-bio">"Hello! I'm Harsh Raj, pursuing B.Tech degree (2029) in Computer Science and Engineering from Physics Wallah Institute of Innovation." I am driven by the discipline of clean coding and the challenge of algorithmic optimization. My foundation is rock-solid in Data Structures, Algorithms (DSA), and Object-Oriented Programming (OOP), and I am particularly focused on developing efficient solutions in Python / Java. I am a quick learner, highly adaptable, and eager to transition my academic knowledge into real-world, industry-standard development practices.</p>
+    </div>
+    <hr style="border:none; border-top:1px solid #1a1a1a; margin:36px 0;">
+    <div class="skills-cols" id="skills-container">
+      <div class="skill-col">
+        <h4>HTML</h4>
+        <p>Done with basic and core HTML fundamentals. Eagerly learning and enhancing hands-on practical skills — conquered the fundamental building block of the web!</p>
+      </div>
+      <div class="skill-col">
+        <h4>CSS</h4>
+        <p>Demonstrated advanced CSS (Flexbox/Grid) by building high-fidelity landing page replicas for Netflix, YouTube, Flipkart, and Google. Focused on responsive design and modern web presentation.</p>
+      </div>
+      <div class="skill-col">
+        <h4>JavaScript</h4>
+        <p>Proficient in HTML and CSS for responsive, polished UIs. Currently mastering JavaScript for dynamic functionality, making websites truly interactive and preparing for full-stack development.</p>
+      </div>
+    </div>
+  </div>
+  <!-- RIGHT SIDE — profile image -->
+  <div class="about-right" id="about-img-wrap">
+    <div class="about-img-upload-hint" id="about-no-img-hint">
+      <div class="hint-icon">&#128247;</div>
+      <p>Apni profile photo yahan dikhegi</p>
+      <span class="hint-arrow">Admin &rarr; About &rarr; Image URL</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <h2 class="section-heading"><span class="drop">A</span>chievements !</h2>
+
+  <div class="ach-stats" id="ach-stats-container">
+    <div class="ach-stat-box">
+      <span class="ach-stat-num" id="stat-leetcode"><span class="drop">5</span>0+</span>
+      <span class="ach-stat-label">LeetCode Problems</span>
+    </div>
+    <div class="ach-stat-box">
+      <span class="ach-stat-num" id="stat-contests"><span class="drop">3</span></span>
+      <span class="ach-stat-label">Contests Entered</span>
+    </div>
+    <div class="ach-stat-box">
+      <span class="ach-stat-num" id="stat-projects-count"><span class="drop">5</span>+</span>
+      <span class="ach-stat-label">Projects Built</span>
+    </div>
+    <div class="ach-stat-box">
+      <span class="ach-stat-num" id="stat-github"><span class="drop">1</span>00+</span>
+      <span class="ach-stat-label">GitHub Commits</span>
+    </div>
+  </div>
+
+  <div class="ach-cards-wrap" id="ach-container">
+    <div class="ach-card">
+      <div class="ach-card-icon">&#127942;</div>
+      <div class="ach-card-body">
+        <div class="ach-card-type">Competitive Coding</div>
+        <div class="ach-card-title">LeetCode — 50+ Problems Solved</div>
+        <div class="ach-card-detail">Solved 50+ problems covering arrays, strings, recursion, and dynamic programming on LeetCode. Building consistent DSA problem-solving habits.</div>
+        <div class="ach-card-year">2024 – Present</div>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-card-icon">&#127891;</div>
+      <div class="ach-card-body">
+        <div class="ach-card-type">College Event</div>
+        <div class="ach-card-title">PW IOI Coding Hackathon — Participant</div>
+        <div class="ach-card-detail">Participated in the college-level hackathon organized by PW Institute of Innovation, Lucknow. Built a responsive web project under a 12-hour deadline.</div>
+        <div class="ach-card-year">2024</div>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-card-icon">&#11088;</div>
+      <div class="ach-card-body">
+        <div class="ach-card-type">Platform Rating</div>
+        <div class="ach-card-title">HackerRank — 3 Star (Problem Solving)</div>
+        <div class="ach-card-detail">Earned 3-star badge on HackerRank in Problem Solving by consistently passing intermediate-level algorithm challenges.</div>
+        <div class="ach-card-year">2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <h2 class="section-heading" style="text-align:center;"><span class="drop">C</span>ertificates !</h2>
+  <div class="certs-grid" id="certs-container">
+    <div class="cert-card" onclick="openCert({title:'Web Development Fundamentals',issuer:'Physics Wallah — IOI',year:'2024',icon:'🏆',img:''})">
+      <div class="cert-icon">&#127942;</div>
+      <h4>Web Development Fundamentals</h4>
+      <div class="cert-issuer">Physics Wallah — IOI</div>
+      <div class="cert-year">2024</div>
+      <span class="cert-no-img-hint">No image uploaded yet</span>
+    </div>
+    <div class="cert-card" onclick="openCert({title:'Data Structures &amp; Algorithms',issuer:'Self Study',year:'2024',icon:'📜',img:''})">
+      <div class="cert-icon">&#128220;</div>
+      <h4>Data Structures &amp; Algorithms</h4>
+      <div class="cert-issuer">Self Study</div>
+      <div class="cert-year">2024</div>
+      <span class="cert-no-img-hint">No image uploaded yet</span>
+    </div>
+    <div class="cert-card" onclick="openCert({title:'Responsive Design Mastery',issuer:'Online Course',year:'2025',icon:'💻',img:''})">
+      <div class="cert-icon">&#128187;</div>
+      <h4>Responsive Design Mastery</h4>
+      <div class="cert-issuer">Online Course</div>
+      <div class="cert-year">2025</div>
+      <span class="cert-no-img-hint">No image uploaded yet</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-heading-wrap">
+    <h2 class="section-heading"><span class="drop">P</span>rojects !</h2>
+  </div>
+  <div id="projects-container">
+    <div class="project-block right-img">
+      <div class="proj-img-box"><span>NETFLIX IMAGE</span></div>
+      <div class="proj-text">
+        <div class="proj-title"><span class="drop" style="color:#c0392b;">N</span>etflix Landing Page</div>
+        <p class="proj-desc">A high-fidelity replica of the Netflix landing page built using HTML and CSS only. Demonstrates advanced layout skills using Flexbox and Grid — pixel-perfect, fully responsive, and faithful to the original Netflix aesthetic across all screen sizes.</p>
+        <div class="proj-btns">
+          <a href="#" class="filled">Get Code</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-block left-img">
+      <div class="proj-img-box"><span>FLIPKART IMAGE</span></div>
+      <div class="proj-text">
+        <div class="proj-title"><span class="drop" style="color:#b8860b;">F</span>lipkart Clone</div>
+        <p class="proj-desc">A robust e-commerce UI replica of Flipkart built with HTML and CSS. Showcases multi-level navigation, category carousels with CSS Grid, product card hover effects, and component-based UI architecture — production-ready front-end template.</p>
+        <div class="proj-btns">
+          <a href="#" class="filled">Get Code</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-heading" style="text-align:center; font-size:clamp(56px,10vw,120px)"><span class="drop">c</span>ONTACT<br><span class="drop" style="font-size:0.85em;">U</span>S !</h2>
+  <div class="contact-inner">
+    <div>
+      <div class="contact-left-text"><span class="drop">G</span>et in touch</div>
+      <p class="contact-body" id="contact-body">We are eager to connect with you all through our registration forms, further looking for your responses.<br>Thank you. Stay safe and let us connect.</p>
+      <div style="margin-top:28px; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:15px;"><strong>Email:</strong> <span id="contact-email">harsh1433raj@gmail.com</span></div>
+        <div style="font-size:15px;"><strong>Phone:</strong> <span id="contact-phone">9508040791</span></div>
+        <div style="font-size:15px;"><strong>Location:</strong> <span id="contact-location">Lucknow, India</span></div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3><span class="drop">S</span>end a message</h3>
+      <form onsubmit="sendContact(event)">
+        <div class="form-row"><label>Name</label><input type="text" id="f-name" placeholder="Harsh Raj" required></div>
+        <div class="form-row"><label>Phone</label><input type="tel" id="f-phone" placeholder="0123-456-789"></div>
+        <div class="form-row"><label>Email</label><input type="email" id="f-email" placeholder="xyz@gmail.com" required></div>
+        <div class="form-row"><label>Location</label><input type="text" id="f-loc" placeholder="Lucknow"></div>
+        <div class="form-row"><label>Message</label><textarea id="f-msg" placeholder="Your message..."></textarea></div>
+        <button type="submit" class="form-submit">Submit</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="footer-text">&#169; 2025 Harsh Raj &middot; Lucknow, India</span>
+</footer>
+
+<!-- CERT LIGHTBOX -->
+<div id="cert-lightbox" onclick="closeCertLightbox(event)">
+  <div class="cert-lb-inner">
+    <div class="cert-lb-header">
+      <h3 id="cert-lb-title">Certificate</h3>
+      <button class="cert-lb-close" onclick="closeCertLightboxBtn()">&times;</button>
+    </div>
+    <div class="cert-lb-body" id="cert-lb-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay">
+  <div id="admin-panel">
+    <div class="admin-header">
+      <h2>Portfolio Admin</h2>
+      <button class="admin-close" onclick="closeAdmin()">&times;</button>
+    </div>
+    <div class="admin-body">
+      <div id="a-login" class="admin-section active">
+        <p class="admin-sub">Enter your admin password to manage your portfolio.</p>
+        <div class="a-login-form">
+          <div class="fg"><label>Password</label><input type="password" id="a-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+          <button class="a-btn" onclick="doLogin()">Login</button>
+          <div class="a-msg" id="login-msg"></div>
+          <p style="margin-top:14px;font-size:13px;color:#777;">Default: <code>harsh2025</code></p>
+        </div>
+      </div>
+      <div id="a-dash" class="admin-section">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('tab-home',this)">Home</button>
+          <button class="admin-tab" onclick="switchTab('tab-about',this)">About</button>
+          <button class="admin-tab" onclick="switchTab('tab-skills',this)">Skills</button>
+          <button class="admin-tab" onclick="switchTab('tab-ach',this)">Achievements</button>
+          <button class="admin-tab" onclick="switchTab('tab-certs',this)">Certificates</button>
+          <button class="admin-tab" onclick="switchTab('tab-projects',this)">Projects</button>
+          <button class="admin-tab" onclick="switchTab('tab-contact',this)">Contact</button>
+          <button class="admin-tab" onclick="switchTab('tab-cv',this)">CV</button>
+        </div>
+
+        <div class="admin-tab-content active" id="tab-home">
+          <div class="fg"><label>Your Name</label><input type="text" id="g-name" placeholder="Harsh Raj"></div>
+          <div class="fg"><label>Hero Tagline / Quote</label><textarea id="g-tagline"></textarea></div>
+          <div class="fg"><label>Hero Bio Paragraph</label><textarea id="g-bio" style="min-height:120px;"></textarea></div>
+          <button class="a-btn" onclick="saveHome()">Save</button>
+          <div class="a-msg" id="home-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-about">
+          <div class="fg"><label>About Bio</label><textarea id="a-bio" style="min-height:140px;"></textarea></div>
+          <hr style="border:none;border-top:1px solid #ddd;margin:16px 0 20px;">
+          <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#555;margin-bottom:8px;">&#8212; Profile Photo (Right Side) &#8212;</p>
+          <p style="font-size:13px;color:#777;margin-bottom:14px;">Apni photo <a href="https://imgbb.com" target="_blank" style="color:#1a1a1a;font-weight:700;">imgbb.com</a> par upload karke direct image link yahan paste karo.</p>
+          <div class="fg">
+            <label>Profile Image URL</label>
+            <input type="text" id="about-img-url" placeholder="https://i.ibb.co/..." oninput="previewAboutImg(this.value)">
+            <img id="about-img-preview-admin" class="about-img-preview-admin" alt="preview">
+          </div>
+          <button class="a-btn" onclick="saveAbout()">Save</button>
+          <div class="a-msg" id="about-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-skills">
+          <p style="font-size:14px;color:#555;margin-bottom:16px;">Add skill columns (max 3 shown).</p>
+          <div class="two-col">
+            <div class="fg"><label>Skill Name</label><input type="text" id="sk-name" placeholder="React"></div>
+            <div class="fg"><label>Description</label><input type="text" id="sk-desc" placeholder="Short description"></div>
+          </div>
+          <button class="a-btn" onclick="addSkill()">Add Skill</button>
+          <div class="items-list" id="skills-list"></div>
+          <div class="a-msg" id="skills-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-ach">
+          <p style="font-size:14px;color:#555;margin-bottom:20px;">Update your stats counters and add achievement cards.</p>
+          <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;color:#555;">&#8212; Stats Strip &#8212;</p>
+          <div class="two-col">
+            <div class="fg"><label>LeetCode Problems</label><input type="text" id="stat-lc" placeholder="50+"></div>
+            <div class="fg"><label>Contests Entered</label><input type="text" id="stat-ct"></div>
+          </div>
+          <div class="two-col">
+            <div class="fg"><label>Projects Built</label><input type="text" id="stat-pj" placeholder="5+"></div>
+            <div class="fg"><label>GitHub Commits</label><input type="text" id="stat-gh" placeholder="100+"></div>
+          </div>
+          <button class="a-btn" onclick="saveStats()">Save Stats</button>
+          <div class="a-msg" id="stats-msg"></div>
+          <hr style="border:none;border-top:1px solid #ccc;margin:28px 0;">
+          <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;color:#555;">&#8212; Add Achievement Card &#8212;</p>
+          <div class="two-col">
+            <div class="fg"><label>Title</label><input type="text" id="ach-title" placeholder="LeetCode 100 days badge"></div>
+            <div class="fg">
+              <label>Type / Category</label>
+              <select id="ach-type">
+                <option value="Competitive Coding">Competitive Coding</option>
+                <option value="College Event">College Event</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Platform Rating">Platform Rating</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Internship">Internship</option>
+                <option value="Award">Award</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Details / Description</label><textarea id="ach-detail" placeholder="What you achieved, how, result..."></textarea></div>
+          <div class="two-col">
+            <div class="fg"><label>Year / Period</label><input type="text" id="ach-year" placeholder="2024"></div>
+            <div class="fg"><label>Icon (emoji)</label><input type="text" id="ach-icon" placeholder="🏆"></div>
+          </div>
+          <button class="a-btn" onclick="addAch()">Add Achievement</button>
+          <div class="items-list" id="ach-list"></div>
+          <div class="a-msg" id="ach-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-certs">
+          <p style="font-size:13px;color:#555;margin-bottom:16px;">Upload your certificate to <a href="https://imgbb.com" target="_blank" style="color:#1a1a1a;font-weight:700;">imgbb.com</a> and paste the direct image link below.</p>
+          <div class="two-col">
+            <div class="fg"><label>Certificate Title</label><input type="text" id="ct-title" placeholder="React Certification"></div>
+            <div class="fg"><label>Issuer</label><input type="text" id="ct-issuer" placeholder="Coursera"></div>
+          </div>
+          <div class="two-col">
+            <div class="fg"><label>Year</label><input type="text" id="ct-year" placeholder="2025"></div>
+            <div class="fg"><label>Icon (emoji)</label><input type="text" id="ct-icon" placeholder="🏆"></div>
+          </div>
+          <div class="fg">
+            <label>Certificate Image URL</label>
+            <input type="text" id="ct-img" placeholder="https://i.ibb.co/..." oninput="previewCertImg(this.value)">
+            <img id="ct-img-preview" class="cert-img-preview" alt="preview">
+          </div>
+          <button class="a-btn" onclick="addCert()">Add Certificate</button>
+          <div class="items-list" id="certs-list"></div>
+          <div class="a-msg" id="certs-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-projects">
+          <div class="two-col">
+            <div class="fg"><label>Project Title</label><input type="text" id="p-title" placeholder="My Project"></div>
+            <div class="fg"><label>Accent Color</label><input type="text" id="p-color" placeholder="#c0392b"></div>
+          </div>
+          <div class="fg"><label>Description</label><textarea id="p-desc" placeholder="Describe your project..."></textarea></div>
+          <div class="fg"><label>Project Image URL (optional)</label><input type="text" id="p-img" placeholder="https://..."></div>
+          <div class="two-col">
+            <div class="fg"><label>Code / Demo URL</label><input type="text" id="p-code" placeholder="https://github.com/..."></div>
+            <div class="fg"><label>GitHub URL</label><input type="text" id="p-github" placeholder="https://github.com/..."></div>
+          </div>
+          <button class="a-btn" onclick="addProject()">Add Project</button>
+          <div class="items-list" id="projects-list"></div>
+          <div class="a-msg" id="projects-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-contact">
+          <div class="two-col">
+            <div class="fg"><label>Email</label><input type="email" id="c-email"></div>
+            <div class="fg"><label>Phone</label><input type="text" id="c-phone"></div>
+          </div>
+          <div class="fg"><label>Location</label><input type="text" id="c-loc"></div>
+          <div class="fg"><label>Contact Section Text</label><textarea id="c-body"></textarea></div>
+          <button class="a-btn" onclick="saveContact()">Save</button>
+          <div class="a-msg" id="contact-msg"></div>
+        </div>
+
+        <div class="admin-tab-content" id="tab-cv">
+          <p style="font-size:14px;color:#555;margin-bottom:16px;">Paste your CV/Resume link (Google Drive, Dropbox, etc.).</p>
+          <div class="fg"><label>CV / Resume URL</label><input type="text" id="cv-url" placeholder="https://drive.google.com/..."></div>
+          <button class="a-btn" onclick="saveCV()">Save CV Link</button>
+          <div class="a-msg" id="cv-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'hrp_data';
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } }
+function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+window.onload = function() { applyAll(); fillForms(); renderAdminLists(); };
+
+function applyAll() {
+  const d = load();
+  if (d.name) document.getElementById('h-name').textContent = d.name;
+  if (d.tagline) document.getElementById('h-tagline-q').textContent = d.tagline;
+  if (d.bio) document.getElementById('h-bio').textContent = d.bio;
+  if (d.aboutBio) document.getElementById('about-bio').textContent = d.aboutBio;
+  if (d.email) document.getElementById('contact-email').textContent = d.email;
+  if (d.phone) document.getElementById('contact-phone').textContent = d.phone;
+  if (d.location) document.getElementById('contact-location').textContent = d.location;
+  if (d.contactBody) document.getElementById('contact-body').innerHTML = d.contactBody;
+  if (d.cvUrl) document.getElementById('cv-link').href = d.cvUrl;
+  if (d.skills && d.skills.length) renderSkillsSection(d.skills);
+  if (d.certs && d.certs.length) renderCertsSection(d.certs);
+  if (d.projects && d.projects.length) renderProjectsSection(d.projects);
+  applyStats(d);
+  if (d.achievements && d.achievements.length) renderAchSection(d.achievements);
+  applyAboutImg(d.aboutImg);
+  const year = new Date().getFullYear();
+  document.getElementById('footer-text').textContent = '\u00a9 ' + year + ' ' + (d.name||'Harsh Raj') + ' \u00b7 ' + (d.location||'Lucknow, India');
+}
+
+function applyAboutImg(url) {
+  const wrap = document.getElementById('about-img-wrap');
+  const hint = document.getElementById('about-no-img-hint');
+  const existing = wrap.querySelector('img.about-profile-img');
+  if (existing) existing.remove();
+  if (url && url.startsWith('http')) {
+    hint.style.display = 'none';
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'Profile Photo';
+    img.className = 'about-profile-img';
+    img.onerror = function() { this.remove(); hint.style.display = 'flex'; };
+    wrap.appendChild(img);
+  } else {
+    hint.style.display = 'flex';
+  }
+}
+
+function applyStats(d) {
+  const stats = d.stats || {};
+  if (stats.lc) document.getElementById('stat-leetcode').innerHTML = '<span class="drop">'+stats.lc[0]+'</span>'+stats.lc.slice(1);
+  if (stats.ct !== undefined) document.getElementById('stat-contests').innerHTML = '<span class="drop">'+String(stats.ct)[0]+'</span>'+String(stats.ct).slice(1);
+  if (stats.pj) document.getElementById('stat-projects-count').innerHTML = '<span class="drop">'+stats.pj[0]+'</span>'+stats.pj.slice(1);
+  if (stats.gh) document.getElementById('stat-github').innerHTML = '<span class="drop">'+stats.gh[0]+'</span>'+stats.gh.slice(1);
+}
+
+function fillForms() {
+  const d = load();
+  if (d.name) document.getElementById('g-name').value = d.name;
+  if (d.tagline) document.getElementById('g-tagline').value = d.tagline;
+  if (d.bio) document.getElementById('g-bio').value = d.bio;
+  if (d.aboutBio) document.getElementById('a-bio').value = d.aboutBio;
+  if (d.aboutImg) { document.getElementById('about-img-url').value = d.aboutImg; previewAboutImg(d.aboutImg); }
+  if (d.email) document.getElementById('c-email').value = d.email;
+  if (d.phone) document.getElementById('c-phone').value = d.phone;
+  if (d.location) document.getElementById('c-loc').value = d.location;
+  if (d.contactBody) document.getElementById('c-body').value = d.contactBody;
+  if (d.cvUrl) document.getElementById('cv-url').value = d.cvUrl;
+  const stats = d.stats || {};
+  if (stats.lc) document.getElementById('stat-lc').value = stats.lc;
+  if (stats.ct !== undefined) document.getElementById('stat-ct').value = stats.ct;
+  if (stats.pj) document.getElementById('stat-pj').value = stats.pj;
+  if (stats.gh) document.getElementById('stat-gh').value = stats.gh;
+}
+
+function renderSkillsSection(skills) {
+  document.getElementById('skills-container').innerHTML = skills.map(function(s){ return '<div class="skill-col"><h4>'+esc(s.name)+'</h4><p>'+esc(s.desc)+'</p></div>'; }).join('');
+}
+
+function renderCertsSection(certs) {
+  document.getElementById('certs-container').innerHTML = certs.map(function(cert){
+    const safeData = encodeURIComponent(JSON.stringify(cert));
+    return '<div class="cert-card" onclick="openCertFromData(\''+safeData+'\')">'
+      +(cert.img ? '<img class="cert-thumb" src="'+esc(cert.img)+'" alt="'+esc(cert.title)+'" onerror="this.style.display=\'none\'">' : '<div class="cert-icon">'+(cert.icon||'🏆')+'</div>')
+      +'<h4>'+esc(cert.title)+'</h4>'
+      +'<div class="cert-issuer">'+esc(cert.issuer)+'</div>'
+      +'<div class="cert-year">'+esc(cert.year)+'</div>'
+      +(cert.img ? '<span class="cert-view-badge">&#128065; Click to View</span>' : '<span class="cert-no-img-hint">No image uploaded yet</span>')
+      +'</div>';
+  }).join('');
+}
+
+function renderProjectsSection(projects) {
+  document.getElementById('projects-container').innerHTML = projects.map(function(p,i){
+    const color = p.color||'#1a1a1a', first = p.title.charAt(0);
+    return '<div class="project-block '+(i%2===0?'right-img':'left-img')+'">'
+      +'<div class="proj-img-box">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.title)+'">':'<span>'+esc(p.title).toUpperCase()+'</span>')+'</div>'
+      +'<div class="proj-text">'
+      +'<div class="proj-title"><span class="drop" style="color:'+color+'">'+esc(first)+'</span>'+esc(p.title.slice(1))+'</div>'
+      +'<p class="proj-desc">'+esc(p.desc)+'</p>'
+      +'<div class="proj-btns">'
+      +(p.code?'<a href="'+esc(p.code)+'" class="filled" target="_blank">Get Code</a>':'')
+      +(p.github?'<a href="'+esc(p.github)+'" target="_blank">GitHub</a>':'')
+      +'</div></div></div>';
+  }).join('');
+}
+
+function renderAchSection(achs) {
+  if (!achs || !achs.length) return;
+  document.getElementById('ach-container').innerHTML = achs.map(function(a){
+    return '<div class="ach-card">'
+      +'<div class="ach-card-icon">'+esc(a.icon||'🏆')+'</div>'
+      +'<div class="ach-card-body">'
+      +'<div class="ach-card-type">'+esc(a.type)+'</div>'
+      +'<div class="ach-card-title">'+esc(a.title)+'</div>'
+      +'<div class="ach-card-detail">'+esc(a.detail)+'</div>'
+      +'<div class="ach-card-year">'+esc(a.year)+'</div>'
+      +'</div></div>';
+  }).join('');
+}
+
+function renderAdminLists() {
+  const d = load();
+  const skills = d.skills||[];
+  document.getElementById('skills-list').innerHTML = skills.length
+    ? skills.map(function(s,i){ return '<div class="item-row"><div><strong>'+esc(s.name)+'</strong><span>'+esc(s.desc)+'</span></div><button class="row-del" onclick="delSkill('+i+')">Remove</button></div>'; }).join('')
+    : '<p style="font-size:13px;color:#777;margin-top:8px;">None added yet.</p>';
+
+  const achs = d.achievements||[];
+  document.getElementById('ach-list').innerHTML = achs.length
+    ? achs.map(function(a,i){ return '<div class="item-row"><div><strong>'+esc(a.icon)+' '+esc(a.title)+'</strong><span>'+esc(a.type)+' \u00b7 '+esc(a.year)+'</span></div><button class="row-del" onclick="delAch('+i+')">Remove</button></div>'; }).join('')
+    : '<p style="font-size:13px;color:#777;margin-top:8px;">None added yet.</p>';
+
+  const certs = d.certs||[];
+  document.getElementById('certs-list').innerHTML = certs.length
+    ? certs.map(function(c,i){ return '<div class="item-row"><div><strong>'+esc(c.title)+'</strong><span>'+esc(c.issuer)+' \u00b7 '+esc(c.year)+' '+(c.img?'\u00b7 \u2705 Image':'\u00b7 \u26a0 No image')+'</span></div><button class="row-del" onclick="delCert('+i+')">Remove</button></div>'; }).join('')
+    : '<p style="font-size:13px;color:#777;margin-top:8px;">None added yet.</p>';
+
+  const projects = d.projects||[];
+  document.getElementById('projects-list').innerHTML = projects.length
+    ? projects.map(function(p,i){ return '<div class="item-row"><div><strong>'+esc(p.title)+'</strong></div><button class="row-del" onclick="delProject('+i+')">Remove</button></div>'; }).join('')
+    : '<p style="font-size:13px;color:#777;margin-top:8px;">None added yet.</p>';
+}
+
+function saveHome() {
+  const d=load(); const name=document.getElementById('g-name').value.trim();
+  if(name) d.name=name; d.tagline=document.getElementById('g-tagline').value; d.bio=document.getElementById('g-bio').value;
+  save(d); applyAll(); showMsg('home-msg','Saved!','success');
+}
+function saveAbout() {
+  const d=load();
+  d.aboutBio=document.getElementById('a-bio').value;
+  d.aboutImg=document.getElementById('about-img-url').value.trim();
+  save(d); applyAll(); showMsg('about-msg','Saved!','success');
+}
+function saveStats() {
+  const d=load(); d.stats={lc:v('stat-lc'),ct:v('stat-ct'),pj:v('stat-pj'),gh:v('stat-gh')};
+  save(d); applyAll(); showMsg('stats-msg','Stats saved!','success');
+}
+function addAch() {
+  const title=v('ach-title'),detail=v('ach-detail');
+  if(!title){showMsg('ach-msg','Title is required.','error');return;}
+  const d=load(); d.achievements=d.achievements||[];
+  d.achievements.push({title,type:v('ach-type')||'Other',detail,year:v('ach-year'),icon:v('ach-icon')||'🏆'});
+  save(d); applyAll(); renderAdminLists(); clear('ach-title','ach-detail','ach-year','ach-icon');
+  showMsg('ach-msg','Achievement added!','success');
+}
+function delAch(i){const d=load();d.achievements.splice(i,1);save(d);applyAll();renderAdminLists();}
+function addSkill(){
+  const name=v('sk-name'),desc=v('sk-desc');
+  if(!name||!desc){showMsg('skills-msg','Fill both fields.','error');return;}
+  const d=load();d.skills=d.skills||[];d.skills.push({name,desc});save(d);applyAll();renderAdminLists();
+  clear('sk-name','sk-desc');showMsg('skills-msg','Skill added!','success');
+}
+function delSkill(i){const d=load();d.skills.splice(i,1);save(d);applyAll();renderAdminLists();}
+function addCert(){
+  const title=v('ct-title'),issuer=v('ct-issuer'),year=v('ct-year');
+  if(!title||!issuer){showMsg('certs-msg','Fill title and issuer.','error');return;}
+  const d=load();d.certs=d.certs||[];
+  d.certs.push({title,issuer,year,icon:v('ct-icon')||'🏆',img:v('ct-img')});
+  save(d);applyAll();renderAdminLists();
+  clear('ct-title','ct-issuer','ct-year','ct-icon','ct-img');
+  document.getElementById('ct-img-preview').style.display='none';
+  showMsg('certs-msg','Certificate added!','success');
+}
+function delCert(i){const d=load();d.certs.splice(i,1);save(d);applyAll();renderAdminLists();}
+function addProject(){
+  const title=v('p-title'),desc=v('p-desc');
+  if(!title||!desc){showMsg('projects-msg','Title and description required.','error');return;}
+  const d=load();d.projects=d.projects||[];
+  d.projects.push({title,desc,color:v('p-color')||'#1a1a1a',img:v('p-img'),code:v('p-code'),github:v('p-github')});
+  save(d);applyAll();renderAdminLists();
+  clear('p-title','p-desc','p-color','p-img','p-code','p-github');
+  showMsg('projects-msg','Project added!','success');
+}
+function delProject(i){const d=load();d.projects.splice(i,1);save(d);applyAll();renderAdminLists();}
+function saveContact(){
+  const d=load();d.email=v('c-email');d.phone=v('c-phone');d.location=v('c-loc');d.contactBody=v('c-body');
+  save(d);applyAll();showMsg('contact-msg','Saved!','success');
+}
+function saveCV(){
+  const d=load();d.cvUrl=v('cv-url');save(d);applyAll();showMsg('cv-msg','CV link saved!','success');
+}
+
+function openCert(cert){_showLightbox(cert);}
+function openCertFromData(enc){try{_showLightbox(JSON.parse(decodeURIComponent(enc)));}catch(e){}}
+function _showLightbox(cert){
+  document.getElementById('cert-lb-title').textContent=cert.title||'Certificate';
+  const body=document.getElementById('cert-lb-body');
+  if(cert.img){
+    body.innerHTML='<img class="cert-lb-img" src="'+esc(cert.img)+'" alt="'+esc(cert.title)+'" onerror="this.outerHTML=\'<p style=color:#c0392b;font-size:15px;margin-bottom:16px;>\u26a0 Image could not load. Check the URL.</p>\'">'
+      +'<div class="cert-lb-meta"><span><strong>Issued by:</strong> '+esc(cert.issuer)+'</span><span><strong>Year:</strong> '+esc(cert.year)+'</span></div>'
+      +'<a class="cert-lb-download" href="'+esc(cert.img)+'" target="_blank" rel="noopener">Open Full Image \u2197</a>';
+  } else {
+    body.innerHTML='<div class="cert-lb-no-img">'+(cert.icon||'🏆')+'<p>No certificate image uploaded yet.<br>Go to Admin \u2192 Certificates to add an image URL.</p></div>'
+      +'<div class="cert-lb-meta"><span><strong>Issued by:</strong> '+esc(cert.issuer)+'</span><span><strong>Year:</strong> '+esc(cert.year)+'</span></div>';
+  }
+  document.getElementById('cert-lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCertLightbox(e){if(e.target===document.getElementById('cert-lightbox'))_hideLightbox();}
+function closeCertLightboxBtn(){_hideLightbox();}
+function _hideLightbox(){document.getElementById('cert-lightbox').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')_hideLightbox();});
+
+function previewCertImg(url){
+  const prev=document.getElementById('ct-img-preview');
+  if(url&&url.startsWith('http')){prev.src=url;prev.style.display='block';}
+  else{prev.style.display='none';}
+}
+function previewAboutImg(url){
+  const prev=document.getElementById('about-img-preview-admin');
+  if(url&&url.startsWith('http')){prev.src=url;prev.style.display='block';}
+  else{prev.style.display='none';}
+}
+
+function sendContact(e){
+  e.preventDefault();const d=load();
+  const ownerEmail=d.email||'harsh1433raj@gmail.com';
+  const name=v('f-name'),phone=v('f-phone'),email=v('f-email'),loc=v('f-loc'),msg=v('f-msg');
+  const subject=encodeURIComponent('Portfolio Contact from '+name);
+  const body=encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nLocation: '+loc+'\n\nMessage:\n'+msg);
+  window.open('mailto:'+ownerEmail+'?subject='+subject+'&body='+body);
+  showFormMsg('form-msg','Opening your email client...','success');e.target.reset();
+}
+function downloadCV(e){
+  const d=load();if(!d.cvUrl){e.preventDefault();alert('CV link not set. Go to Admin \u2192 CV tab.');}
+}
+
+const PASS='harsh2025';
+function openAdmin(){document.getElementById('admin-overlay').style.display='block';document.body.style.overflow='hidden';}
+function closeAdmin(){document.getElementById('admin-overlay').style.display='none';document.body.style.overflow='';}
+function doLogin(){
+  if(document.getElementById('a-pass').value===PASS){
+    document.getElementById('a-login').classList.remove('active');
+    document.getElementById('a-dash').classList.add('active');
+    fillForms();renderAdminLists();
+  } else showMsg('login-msg','Wrong password.','error');
+}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+function switchTab(id,btn){
+  document.querySelectorAll('.admin-tab-content').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.admin-tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');
+}
+
+function v(id){return document.getElementById(id).value.trim();}
+function clear(){Array.from(arguments).forEach(function(id){document.getElementById(id).value='';});}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showMsg(id,txt,type){const el=document.getElementById(id);el.textContent=txt;el.className='a-msg '+type;el.style.display='block';setTimeout(function(){el.style.display='none';},3000);}
+function showFormMsg(id,txt,type){const el=document.getElementById(id);el.textContent=txt;el.className='form-msg '+type;el.style.display='block';setTimeout(function(){el.style.display='none';},4000);}
+</script>
+</body>
+</html>
